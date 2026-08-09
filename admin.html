@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Control | A-Tuls Community</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --primary: #0f766e; --dark: #0f172a; --muted: #64748b; }
+body { background: #f0fdfa; font-family: 'Inter', system-ui, sans-serif; color: var(--dark); }
+.sidebar { width: 260px; background: #0f766e; color: #fff; min-height: 100vh; position: fixed; left: 0; top: 0; padding: 20px 0; z-index: 100; }
+.sidebar a { color: rgba(255,255,255,.85); text-decoration: none; display: flex; align-items: center; padding: 12px 20px; font-weight: 500; font-size: 0.9rem; transition: .2s; }
+.sidebar a:hover, .sidebar a.active { background: rgba(255,255,255,.15); color: #fff; }
+.main { margin-left: 260px; padding: 28px; }
+.card-stat { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,.03); border: 1px solid #e2e8f0; }
+.table-card { background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 4px 16px rgba(0,0,0,.03); border: 1px solid #e2e8f0; margin-bottom: 24px; }
+.badge-status { padding: 4px 10px; border-radius: 50px; font-weight: 600; font-size: 0.72rem; }
+.badge-active { background: #dcfce7; color: #16a34a; }
+.badge-pending { background: #fef9c3; color: #ca8a04; }
+@media (max-width: 768px) {
+  .sidebar { width: 100%; position: relative; min-height: auto; }
+  .main { margin-left: 0; padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="d-flex flex-column flex-md-row">
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="px-4 mb-4">
+    <div class="fw-bold fs-4 text-white">A-Tuls Admin</div>
+    <small class="opacity-75">Control Center</small>
+  </div>
+  <a href="#dash" class="active"><i class="fas fa-th me-2"></i>Dashboard</a>
+  <a href="#users"><i class="fas fa-users me-2"></i>Users & Members</a>
+  <a href="#api"><i class="fas fa-key me-2"></i>API Manager</a>
+  <a href="#track"><i class="fas fa-desktop me-2"></i>Ultra Tracking</a>
+  <a href="dashboard.html"><i class="fas fa-user-shield me-2"></i>User Dashboard</a>
+  <a href="index.html"><i class="fas fa-home me-2"></i>Back to Site</a>
+  <a href="login.html" onclick="sessionStorage.clear()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+</aside>
+
+<!-- Main Content Area -->
+<main class="main flex-grow-1">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h4 class="mb-0 fw-bold" style="color:var(--primary)">Admin Dashboard</h4>
+      <p class="text-muted small mb-0">Manage community users, API licenses, and system monitoring.</p>
+    </div>
+    <span class="badge bg-success px-3 py-2">Role: Admin</span>
+  </div>
+
+  <!-- Statistics Overview -->
+  <div class="row g-3 mb-4" id="dash">
+    <div class="col-6 col-md-3">
+      <div class="card-stat text-center">
+        <div class="fs-3 fw-bold" style="color:var(--primary)">1,245</div>
+        <div class="small text-muted">Total Users</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card-stat text-center">
+        <div class="fs-3 fw-bold text-success">382</div>
+        <div class="small text-muted">Paid Members</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card-stat text-center">
+        <div class="fs-3 fw-bold text-warning" id="activeApiCount">14</div>
+        <div class="small text-muted">Active APIs</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card-stat text-center">
+        <div class="fs-3 fw-bold text-info">950</div>
+        <div class="small text-muted">Tracked Devices</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Manager Section -->
+  <div class="table-card" id="api">
+    <h5 class="fw-bold mb-2" style="color:var(--primary)"><i class="fas fa-key me-2"></i>API Manager</h5>
+    <p class="text-muted small">Generate subscription-based API keys. Automatically expires based on package duration.</p>
+    
+    <div class="row g-2 mb-3">
+      <div class="col-md-3">
+        <select class="form-select" id="apiPkg">
+          <option value="30">1 Month (30 Days)</option>
+          <option value="90">3 Month (90 Days)</option>
+          <option value="180">6 Month (180 Days)</option>
+          <option value="365">12 Month (365 Days)</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <input type="text" class="form-control" id="apiUser" placeholder="Enter user email">
+      </div>
+      <div class="col-md-3">
+        <button class="btn text-white w-100" style="background:var(--primary)" onclick="genApi()">Generate API Key</button>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th>API Key</th>
+            <th>User Email</th>
+            <th>Duration</th>
+            <th>Expires On</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="apiList">
+          <tr>
+            <td><code>AT-9X48HF2A-30</code></td>
+            <td>gourab@example.com</td>
+            <td>30d</td>
+            <td>2026-05-10</td>
+            <td><button class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove()">Revoke</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Ultra Tracking Section -->
+  <div class="table-card" id="track">
+    <h5 class="fw-bold mb-2" style="color:var(--primary)"><i class="fas fa-desktop me-2"></i>Ultra Tracking</h5>
+    <p class="text-muted small">Real-time device and browser logs of active users connected to the platform.</p>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Device Model</th>
+            <th>Browser</th>
+            <th>IP Address</th>
+            <th>Last Login</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>gourab@example.com</td>
+            <td>Infinix Hot 50i</td>
+            <td>Chrome Mobile</td>
+            <td>103.142.xx.xx</td>
+            <td>Today, 02:45 PM</td>
+          </tr>
+          <tr>
+            <td>rahim@example.com</td>
+            <td>Samsung Galaxy A54</td>
+            <td>Chrome Browser</td>
+            <td>103.145.xx.xx</td>
+            <td>Yesterday, 09:12 PM</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Users & Members Section -->
+  <div class="table-card" id="users">
+    <h5 class="fw-bold mb-3" style="color:var(--primary)"><i class="fas fa-users me-2"></i>Users & Memberships</h5>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Package</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gourab</td>
+            <td>gourab@example.com</td>
+            <td>Premium (12M)</td>
+            <td><span class="badge-status badge-active">Active</span></td>
+            <td>
+              <button class="btn btn-sm btn-outline-danger" onclick="alert('User deleted!')"><i class="fas fa-trash"></i></button>
+            </td>
+          </tr>
+          <tr>
+            <td>Rahim Uddin</td>
+            <td>rahim@example.com</td>
+            <td>Standard (3M)</td>
+            <td><span class="badge-status badge-pending">Pending Approval</span></td>
+            <td>
+              <button class="btn btn-sm btn-success py-0 px-2" onclick="alert('Subscription Approved!')">Approve</button>
+              <button class="btn btn-sm btn-outline-danger py-0 px-2" onclick="alert('Declined!')">Decline</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="text-center text-muted small mt-4">A-Tuls Admin Panel &bull; Developed by Gourab</p>
+</main>
+</div>
+
+<script>
+// Admin Authentication Guard Check
+if (sessionStorage.getItem('a_tuls_role') !== 'admin') {
+  // Uncomment below code to enforce strict redirect if not logged in as admin
+  // window.location.href = 'login.html';
+}
+
+function genApi() {
+  const days = document.getElementById('apiPkg').value;
+  const user = document.getElementById('apiUser').value.trim() || 'demo.user@atuls.com';
+  const key = 'AT-' + Math.random().toString(36).slice(2, 10).toUpperCase() + '-' + days;
+  const exp = new Date(); 
+  exp.setDate(exp.getDate() + parseInt(days));
+  
+  const tbody = document.getElementById('apiList');
+  tbody.innerHTML += `<tr>
+    <td><code>${key}</code></td>
+    <td>${user}</td>
+    <td>${days}d</td>
+    <td>${exp.toLocaleDateString()}</td>
+    <td><button class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove()">Revoke</button></td>
+  </tr>`;
+  
+  document.getElementById('apiUser').value = '';
+  alert('New API Key Generated Successfully:\n' + key);
+}
+</script>
+</body>
+</html>

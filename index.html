@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A-Tuls | Smart Email Tools Community</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="A-Tuls - Powerful email tools, productivity apps and exclusive resources. Work smarter and faster.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p: #0f766e;
+  --p2: #14b8a6;
+  --dark: #0f172a;
+  --muted: #64748b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #f8fafc;
+  color: var(--dark);
+  padding-bottom: 75px;
+  overflow-x: hidden;
+}
+a { text-decoration: none; }
+
+/* ===== TOP NAV ===== */
+.topnav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15,118,110,.08);
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 18px;
+}
+.logo {
+  font-weight: 800; font-size: 1.4rem;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-btns { display: flex; gap: 8px; align-items: center; }
+.btn-ghost {
+  border: 1.5px solid #e2e8f0; background: #fff; color: #475569;
+  padding: 7px 14px; border-radius: 50px; font-weight: 600; font-size: .85rem;
+}
+.btn-main {
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  color: #fff; border: none; padding: 8px 18px; border-radius: 50px;
+  font-weight: 600; font-size: .85rem;
+  box-shadow: 0 4px 14px rgba(15,118,110,.3);
+}
+.btn-main:hover { color: #fff; filter: brightness(1.05); }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  padding: 50px 20px 60px;
+  text-align: center;
+  background: linear-gradient(165deg, #ecfdf5 0%, #f0fdfa 40%, #ffffff 100%);
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -80px; right: -60px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(20,184,166,.18), transparent 70%);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -40px; left: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(15,118,110,.12), transparent 70%);
+  border-radius: 50%;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(15,118,110,.1);
+  color: var(--p);
+  font-size: .78rem; font-weight: 700;
+  padding: 5px 14px; border-radius: 50px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(15,118,110,.15);
+}
+.hero h1 {
+  font-size: clamp(1.9rem, 5.5vw, 2.8rem);
+  font-weight: 800; line-height: 1.2;
+  color: var(--p);
+  margin-bottom: 12px;
+  position: relative;
+}
+.hero .sub {
+  font-size: 1.05rem; color: var(--muted); font-weight: 500;
+  margin-bottom: 14px;
+}
+.hero .desc {
+  font-size: .95rem; color: #94a3b8;
+  max-width: 440px; margin: 0 auto 28px; line-height: 1.65;
+  position: relative;
+}
+.hero-img {
+  max-width: 100%;
+  width: 340px;
+  margin: 28px auto 0;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(15,118,110,.15);
+  display: block;
+  position: relative;
+}
+
+/* ===== SECTION ===== */
+.sec { padding: 48px 18px; }
+.sec-label {
+  text-align: center; color: var(--p); font-weight: 700;
+  font-size: .85rem; letter-spacing: .3px; margin-bottom: 4px;
+}
+.sec-title {
+  text-align: center; font-weight: 800; font-size: 1.55rem;
+  color: var(--dark); margin-bottom: 28px;
+}
+
+/* How cards */
+.how-grid { display: grid; gap: 14px; max-width: 520px; margin: 0 auto; }
+.how-card {
+  background: #fff; border-radius: 16px; padding: 20px 18px;
+  display: flex; gap: 14px; align-items: flex-start;
+  box-shadow: 0 4px 18px rgba(0,0,0,.04);
+  border: 1px solid #f1f5f9;
+  transition: .25s;
+}
+.how-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(15,118,110,.1); }
+.how-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem; flex-shrink: 0;
+}
+.how-card h6 { font-weight: 700; font-size: .95rem; margin-bottom: 4px; }
+.how-card p { font-size: .85rem; color: var(--muted); margin: 0; line-height: 1.5; }
+
+/* Tools Detailed Section */
+.tools-bg { background: linear-gradient(180deg, #f0fdfa, #ffffff); }
+.tool-detailed-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  max-width: 680px; 
+  margin: 0 auto;
+}
+@media (min-width: 768px) {
+  .tool-detailed-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.tool-detailed-card {
+  background: #fff; 
+  border-radius: 18px; 
+  padding: 22px; 
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0,0,0,.03);
+  transition: .25s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.tool-detailed-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(15,118,110,.12);
+  border-color: rgba(15,118,110,.3);
+}
+.tool-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.tool-card-top .ti {
+  width: 50px; height: 50px; 
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(15,118,110,.1), rgba(20,184,166,.2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: var(--p);
+  flex-shrink: 0;
+}
+.tool-card-top h6 { 
+  font-weight: 850; 
+  font-size: 1.05rem; 
+  color: var(--dark); 
+  margin: 0; 
+}
+.tool-card-top span {
+  font-size: 0.72rem;
+  color: var(--p);
+  background: rgba(15,118,110,.08);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 3px;
+}
+.tool-detailed-card p {
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Packages */
+.pkg-grid {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 640px; margin: 0 auto;
+}
+@media (min-width: 768px) { .pkg-grid { grid-template-columns: repeat(4, 1fr); } }
+.pkg-card {
+  background: #fff; border-radius: 18px; padding: 22px 14px;
+  text-align: center; border: 2px solid #f1f5f9;
+  transition: .25s; position: relative;
+}
+.pkg-card:hover { border-color: var(--p); box-shadow: 0 12px 30px rgba(15,118,110,.12); }
+.pkg-card.hot {
+  border-color: var(--p);
+  background: linear-gradient(180deg, #f0fdfa, #fff);
+}
+.pkg-card .tag {
+  position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  color: #fff; font-size: .65rem; font-weight: 700;
+  padding: 3px 12px; border-radius: 50px;
+}
+.pkg-name { font-size: .8rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.pkg-price { font-size: 1.7rem; font-weight: 800; color: var(--p); }
+.pkg-dur { font-size: .78rem; color: #94a3b8; margin-bottom: 12px; }
+.wa-btn {
+  display: block; width: 100%;
+  background: #25D366; color: #fff; border: none;
+  border-radius: 50px; padding: 10px; font-weight: 600; font-size: .85rem;
+  transition: .2s;
+}
+.wa-btn:hover { background: #1da851; color: #fff; }
+
+/* Showcase image section */
+.showcase {
+  padding: 40px 18px;
+  text-align: center;
+}
+.showcase img {
+  width: 100%; max-width: 480px;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(15,118,110,.18);
+}
+
+/* FAQ */
+.faq-item {
+  background: #fff; border-radius: 14px; padding: 16px 18px;
+  margin-bottom: 10px; border: 1px solid #f1f5f9;
+  max-width: 560px; margin-left: auto; margin-right: auto;
+}
+.faq-item h6 { font-weight: 700; color: var(--p); font-size: .9rem; margin-bottom: 4px; }
+.faq-item p { font-size: .85rem; color: var(--muted); margin: 0; }
+
+/* Footer */
+.foot {
+  text-align: center; padding: 28px 16px 20px;
+  color: #94a3b8; font-size: .8rem;
+}
+.foot strong { color: var(--p); }
+
+/* Bottom nav */
+.bnav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+  background: rgba(255,255,255,.95); backdrop-filter: blur(10px);
+  border-top: 1px solid #e2e8f0;
+  display: flex; justify-content: space-around; align-items: center;
+  padding: 6px 0 8px;
+  box-shadow: 0 -4px 20px rgba(0,0,0,.05);
+}
+.bn {
+  display: flex; flex-direction: column; align-items: center;
+  color: #94a3b8; font-size: .65rem; gap: 2px; min-width: 52px;
+}
+.bn i { font-size: 1.15rem; }
+.bn.on { color: var(--p); }
+.bn.l { color: #3b82f6; }
+.bn.s { color: #22c55e; }
+.fab-c { position: relative; top: -16px; }
+.fab {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 6px 18px rgba(15,118,110,.4);
+}
+</style>
+</head>
+<body>
+
+<!-- Top Nav -->
+<header class="topnav">
+  <a href="index.html" class="logo">A-Tuls</a>
+  <div class="nav-btns">
+    <a href="login.html" class="btn-ghost">Login</a>
+    <a href="signup.html" class="btn-main">Sign Up</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-badge">✨ Better Email Management Services</div>
+  <h1>Welcome to A-Tuls<br>Community!</h1>
+  <p class="sub">Smart tools. Faster workflow. Real results.</p>
+  <p class="desc">Powerful email tools, productivity apps, and exclusive resources — all in one place to help you work smarter and faster.</p>
+  <a href="signup.html" class="btn-main" style="padding:14px 28px;font-size:1rem;display:inline-flex;align-items:center;gap:8px;">
+    <i class="fas fa-rocket"></i> Create A-Tuls Account
+  </a>
+  <img class="hero-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=85" alt="A-Tuls Dashboard" loading="lazy">
+</section>
+
+<!-- How It Works -->
+<section class="sec">
+  <div class="sec-label">A-Tuls Community</div>
+  <h2 class="sec-title">How It Works</h2>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-icon"><i class="fas fa-user-plus"></i></div>
+      <div>
+        <h6>Create Your Account</h6>
+        <p>Complete registration with your details. Once done, your account logs in automatically.</p>
+      </div>
+    </div>
+    <div class="how-card">
+      <div class="how-icon"><i class="fas fa-th-large"></i></div>
+      <div>
+        <h6>Explore Applications</h6>
+        <p>All tools are built for email tasks — save time and get clean, organized results.</p>
+      </div>
+    </div>
+    <div class="how-card">
+      <div class="how-icon"><i class="fas fa-crown"></i></div>
+      <div>
+        <h6>Join Membership</h6>
+        <p>Unlock premium features, private group access and live support with a plan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Showcase image -->
+<section class="showcase">
+  <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=700&q=85" alt="Productivity" loading="lazy">
+</section>
+
+<!-- Tools with Full Description -->
+<section class="sec tools-bg">
+  <div class="sec-label">A-Tuls Community</div>
+  <h2 class="sec-title">The Tools We Provided & Full Details</h2>
+  <div class="tool-detailed-grid">
+    
+    <div class="tool-detailed-card">
+      <div>
+        <div class="tool-card-top">
+          <div class="ti"><i class="fas fa-folder-open"></i></div>
+          <div>
+            <h6>Email Vault</h6>
+            <span>Secure Storage</span>
+          </div>
+        </div>
+        <p>A secure cloud vault system designed to safely store your critical email data. Encrypts and organizes your lists neatly for fast retrieval whenever needed.</p>
+      </div>
+    </div>
+
+    <div class="tool-detailed-card">
+      <div>
+        <div class="tool-card-top">
+          <div class="ti"><i class="fas fa-globe"></i></div>
+          <div>
+            <h6>IP TimeZone</h6>
+            <span>Location Tool</span>
+          </div>
+        </div>
+        <p>A fast and highly reliable utility to check the exact geographical location, timezone, and detailed country information of any IP address in real time.</p>
+      </div>
+    </div>
+
+    <div class="tool-detailed-card">
+      <div>
+        <div class="tool-card-top">
+          <div class="ti"><i class="fas fa-user-edit"></i></div>
+          <div>
+            <h6>Name Generator</h6>
+            <span>Profile Creator</span>
+          </div>
+        </div>
+        <p>An advanced generator tool to create unique random names and professional usernames for your projects or profiles instantly with a single click.</p>
+      </div>
+    </div>
+
+    <div class="tool-detailed-card">
+      <div>
+        <div class="tool-card-top">
+          <div class="ti"><i class="fas fa-file-alt"></i></div>
+          <div>
+            <h6>Email Report</h6>
+            <span>Analytics App</span>
+          </div>
+        </div>
+        <p>Track detailed reports and analytics for your email lists or marketing campaigns. Helps you accurately analyze deliverability and workflow progress.</p>
+      </div>
+    </div>
+
+    <div class="tool-detailed-card">
+      <div>
+        <div class="tool-card-top">
+          <div class="ti"><i class="fas fa-copy"></i></div>
+          <div>
+            <h6>Duplicate Check</h6>
+            <span>Data Cleaner</span>
+          </div>
+        </div>
+        <p>Instantly scans your massive email lists, filters out duplicate entries, and provides you with clean, fresh, and error-free datasets.</p>
+      </div>
+    </div>
+
+    <div class="tool-detailed-card">
+      <div>
+        <div class="tool-card-top">
+          <div class="ti"><i class="fas fa-check-double"></i></div>
+          <div>
+            <h6>Email Validator</h6>
+            <span>Active Checker</span>
+          </div>
+        </div>
+        <p>Thoroughly checks whether your emails are active and valid. Automatically filters out dead or fake emails to make your list ready for production use.</p>
+      </div>
+    </div>
+
+    <div class="tool-detailed-card">
+      <div>
+        <div class="tool-card-top">
+          <div class="ti"><i class="fas fa-key"></i></div>
+          <div>
+            <h6>Password Gen</h6>
+            <span>Security Tool</span>
+          </div>
+        </div>
+        <p>Generates exceptionally strong, hack-proof secure passwords. Easily customize length and special characters to secure your accounts.</p>
+      </div>
+    </div>
+
+    <div class="tool-detailed-card">
+      <div>
+        <div class="tool-card-top">
+          <div class="ti"><i class="fas fa-random"></i></div>
+          <div>
+            <h6>Email Blender</h6>
+            <span>Mixer Tool</span>
+          </div>
+        </div>
+        <p>Seamlessly mixes or randomizes multiple different sources of email or data lists together, keeping your operational workflow smooth and consistent.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Packages -->
+<section class="sec" id="packages">
+  <div class="sec-label">Flexible Plans</div>
+  <h2 class="sec-title">Membership Packages</h2>
+  <p style="text-align:center;color:#64748b;font-size:.9rem;max-width:480px;margin:0 auto 24px;line-height:1.5;">Every package includes premium tools, private group access, setup guidance, and live support. Order via WhatsApp.</p>
+  <div class="pkg-grid">
+    <div class="pkg-card">
+      <div class="pkg-name">Basic</div>
+      <div class="pkg-price">৳150</div>
+      <div class="pkg-dur">1 Month Subscription</div>
+      <ul style="list-style:none;padding:0;margin:0 0 12px;text-align:left;font-size:.78rem;color:#64748b;">
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>All Premium Tools</li>
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>Private Group Access</li>
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>Setup Guidance</li>
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>Live Support</li>
+        <li><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>API Access (1 month)</li>
+      </ul>
+      <button class="wa-btn" onclick="wa('Basic','150','1 Month')"><i class="fab fa-whatsapp"></i> Order Now</button>
+    </div>
+    <div class="pkg-card hot">
+      <span class="tag">Most Popular</span>
+      <div class="pkg-name">Standard</div>
+      <div class="pkg-price">৳450</div>
+      <div class="pkg-dur">3 Month Subscription</div>
+      <ul style="list-style:none;padding:0;margin:0 0 12px;text-align:left;font-size:.78rem;color:#64748b;">
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>All Premium Tools</li>
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>Private Group Access</li>
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>Setup Guidance</li>
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>Live Support</li>
+        <li><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>API Access (3 months)</li>
+      </ul>
+      <button class="wa-btn" onclick="wa('Standard','450','3 Month')"><i class="fab fa-whatsapp"></i> Order Now</button>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-name">Popular</div>
+      <div class="pkg-price">৳900</div>
+      <div class="pkg-dur">6 Month Subscription</div>
+      <ul style="list-style:none;padding:0;margin:0 0 12px;text-align:left;font-size:.78rem;color:#64748b;">
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>All Premium Tools</li>
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>Private Group Access</li>
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>Setup Guidance</li>
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>Live Support</li>
+        <li><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>API Access (6 months)</li>
+      </ul>
+      <button class="wa-btn" onclick="wa('Popular','900','6 Month')"><i class="fab fa-whatsapp"></i> Order Now</button>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-name">Premium</div>
+      <div class="pkg-price">৳1800</div>
+      <div class="pkg-dur">12 Month Subscription</div>
+      <ul style="list-style:none;padding:0;margin:0 0 12px;text-align:left;font-size:.78rem;color:#64748b;">
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>All Premium Tools</li>
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>Private Group Access</li>
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>Setup Guidance</li>
+        <li style="margin-bottom:4px;"><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>Live Support</li>
+        <li><i class="fas fa-check" style="color:#22c55e;margin-right:6px;"></i>API Access (12 months)</li>
+      </ul>
+      <button class="wa-btn" onclick="wa('Premium','1800','12 Month')"><i class="fab fa-whatsapp"></i> Order Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" style="background:#f8fafc">
+  <div class="sec-label">Help</div>
+  <h2 class="sec-title">FAQ Questions</h2>
+  <div class="faq-item">
+    <h6>1. What is A-Tuls?</h6>
+    <p>A community platform with powerful tools for email management and digital productivity.</p>
+  </div>
+  <div class="faq-item">
+    <h6>2. How do I buy membership?</h6>
+    <p>Select a package and order via WhatsApp. Admin activates after payment confirmation.</p>
+  </div>
+  <div class="faq-item">
+    <h6>3. Are tools free?</h6>
+    <p>Some tools are free. Premium tools need an active membership plan.</p>
+  </div>
+  <div class="faq-item">
+    <h6>4. How to contact support?</h6>
+    <p>Message on WhatsApp or use the contact option after login.</p>
+  </div>
+</section>
+
+<div class="foot">
+  <strong>A-Tuls</strong> Community<br>
+  Developed by Gourab
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bnav">
+  <a href="index.html" class="bn on"><i class="fas fa-home"></i>Home</a>
+  <a href="#packages" class="bn"><i class="fas fa-info-circle"></i>About</a>
+  <div class="fab-c"><a href="signup.html" class="fab"><i class="fas fa-users"></i></a></div>
+  <a href="login.html" class="bn l"><i class="fas fa-right-to-bracket"></i>Login</a>
+  <a href="signup.html" class="bn s"><i class="fas fa-user-plus"></i>Signup</a>
+</nav>
+
+<script>
+const WA = '8801336489062';
+function wa(n,p,d) {
+  const m = encodeURIComponent(`Hello,\nI want to buy the *${n}* package (${d}) on A-Tuls.\nPrice: ৳${p}\nPlease activate it.`);
+  window.open(`https://wa.me/${WA}?text=${m}`,'_blank');
+}
+</script>
+</body>
+</html>
